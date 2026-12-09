@@ -53,9 +53,14 @@ object TextureChanger : ResourceManagerReloadListener {
 
     private fun updateFilter(): TextureChangerFilter {
         val interaction = InteractionManager.interaction ?: return TextureChangerFilter.NO_OP
-        val filters = filters[interaction.target] ?: return TextureChangerFilter.NO_OP
         val nbt = interaction.createNbt()
-        return filters.promoteFirstOrNull { it.test(nbt, nbt) } ?: TextureChangerFilter.NO_OP
+        // Fall back to unknown-target filters: a server may open a screen unrelated to the interaction target
+        // prepared on the client (e.g. a chest GUI shop after clicking a villager NPC, #98)
+        return filters[interaction.target]?.promoteFirstOrNull { it.test(nbt, nbt) }
+            ?: filters[InteractionTarget.Unknown]
+                ?.takeIf { interaction.target != InteractionTarget.Unknown }
+                ?.promoteFirstOrNull { it.test(nbt, nbt) }
+            ?: TextureChangerFilter.NO_OP
     }
 
     override fun onResourceManagerReload(manager: ResourceManager) {
