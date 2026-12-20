@@ -92,11 +92,11 @@ internal object InteractionHandler : ClientModInitializer, UseBlockCallback, Use
         ScreenEvents.afterExtract(screen).register(this)
     }
 
-    override fun beforeExtract(screen: Screen, drawContext: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, tickDelta: Float) {
+    override fun beforeExtract(screen: Screen, graphics: GuiGraphicsExtractor) {
         TextureReplacer.isReplacingTextures = true
     }
 
-    override fun afterExtract(screen: Screen, drawContext: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, tickDelta: Float) {
+    override fun afterExtract(screen: Screen, graphics: GuiGraphicsExtractor) {
         TextureReplacer.isReplacingTextures = false
     }
 

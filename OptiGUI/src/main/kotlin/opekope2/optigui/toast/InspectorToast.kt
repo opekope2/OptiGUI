@@ -1,8 +1,8 @@
 package opekope2.optigui.toast
 
 import net.minecraft.client.gui.Font
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.components.toasts.Toast
 import net.minecraft.client.gui.components.toasts.ToastManager
 import net.minecraft.network.chat.Component
@@ -22,7 +22,7 @@ class InspectorToast : Toast {
     }
 
     override fun extractRenderState(context: GuiGraphicsExtractor, textRenderer: Font, startTime: Long) {
-        context.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURE, 0, 0, width(), height())
+        context.blitSprite(GuiPipeline.TEXTURED, TEXTURE, 0, 0, width(), height())
         context.text(textRenderer, TITLE, 7, 7, 0xFF00FFFF.toInt(), false)
         context.text(textRenderer, DESCRIPTION, 7, 18, 0xFFFFFFFF.toInt(), false)
     }
