@@ -1,5 +1,5 @@
 [versions]
-java = "25" # Don't forget to update *.mixins.json
+java = "25" # Don't forget to update *.mixins.json and .github/workflows/build.yml
 kotlin = "2.4.20"
 optigui = "2.3.0-beta.11+26.4"
 minecraft = "26.4"
